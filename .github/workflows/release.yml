@@ -14,16 +14,11 @@ jobs:
     - uses: actions/setup-python@v7
       with:
         python-version: '3.14'
-
-    - if: runner.os == 'Linux'
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
     - run: |
         python -m pip install --upgrade pip
         pip install opencv-python-headless openai pyyaml pyinstaller 
     - run: pyinstaller __init__.spec
     - uses: actions/upload-artifact@v7
       with:
-        name: AI-video-summarizer${{ matrix.os }}
-        path: dist/*
+        name: AI-video-summarizer-${{ runner.os }}
+        path: dist/__init__
