@@ -15,6 +15,7 @@
           ps: with ps; [
             opencv-python
             openai
+            pyyaml
           ]
         ))
         ffmpeg
@@ -33,7 +34,9 @@
     {
       devShells.${system} = rec {
         python = pkgs.mkShell {
-          packages = pythonEnv;
+          packages = pythonEnv ++ [
+            pkgs.uv
+          ];
         };
         default = python;
       };

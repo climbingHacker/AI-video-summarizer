@@ -1,0 +1,19 @@
+[project]
+name = "ai-video-summarizer"
+description = "This is a small tool for summarizing Videos. It can use any OpenAI compatible API supporting Image, Text, and Audio."
+readme = "README.md"
+authors = [{ name = "Mika Woittenek", email = "online@woittennek.net" }]
+license = "GPL-3.0-or-later"
+requires-python = ">=3.10"
+version = "0.1.0"
+dependencies = [
+    "opencv-python-headless",
+    "openai",
+    "pyyaml",
+]
+[project.scripts]
+main = "ai_video_summarizer:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
