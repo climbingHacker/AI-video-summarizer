@@ -1,0 +1,7 @@
+API_KEY: "sk-hc-v1-xxxxxxxxxxxxxxxxxx"
+API_ENDPOINT: "http://localhost:8080/v1"
+
+VISION_MODEL: "gemma-4-e2b"     # Your vision model
+TEXT_MODEL: "gemma-4-e4b"       # Your text model
+AUDIO_MODEL: "whisper-base-en"  # Your Audio model
+FRAME_TIME: 30                  # Time between frames to process with AI.

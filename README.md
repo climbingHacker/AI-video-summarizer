@@ -9,7 +9,7 @@ This is a small tool for summarizing Videos. It can use any OpenAI compatible AP
 
 
 ## Usage
-Use `-h` or `--help` for more information.
+Use `-h` or `--help` for more information. You can find an example config file in `config.yaml.example`.
 ### nix flake
 Just run `nix run ./#AI-vid -- <args>` .
 ### uv
