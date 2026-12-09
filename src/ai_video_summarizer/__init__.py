@@ -16,7 +16,7 @@ def main():
     parser.add_argument("-a", "--stt_model", help="stt model defaults to whisper-base-en", default="whisper-base-en")
     parser.add_argument("-t", "--text_model", help="Text model defaults to gemma4:e4b", default="gemma4:e4b")
     parser.add_argument("-f", "--file", help="Input file defaults to video.mp4", default="video.mp4")
-    parser.add_argument("-r", "--processing_framerate", help="Time between frames to process with AI.", default="video.mp4")   
+    parser.add_argument("-r", "--processing_frametime", help="Time between frames to process with AI.", default="video.mp4")   
     parser.add_argument("-o", "--output", help="output file defaults to output.md", default="output.md")
     parser.add_argument("-c", "--config", help="config file to read if config. This overrides arguments!")
     parser.add_argument("-l", "--link", help="Video link, replaces file.(requieres yt-dlp)")
@@ -27,7 +27,7 @@ def main():
     vision_model = args.vision_model
     text_model = args.text_model
     stt_model = args.stt_model
-    frameTime = args.processing_framerate
+    frameTime = args.processing_frametime
     if args.config:
         print("WARNING: values from the config file override cli arguments!")
         config = yaml.safe_load(open(args.config))
