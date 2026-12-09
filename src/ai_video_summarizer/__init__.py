@@ -96,3 +96,5 @@ def main():
     )
     with open("output.md", "w") as f:
         f.write(response.choices[0].message.content)
+if __name__ == "__main__":
+    main()

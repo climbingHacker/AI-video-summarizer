@@ -36,6 +36,7 @@
         python = pkgs.mkShell {
           packages = pythonEnv ++ [
             pkgs.uv
+            pkgs.python314Packages.pipx
           ];
         };
         default = python;
