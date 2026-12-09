@@ -6,11 +6,12 @@ import json
 import argparse
 import yaml
 
+
 def main():
     parser = argparse.ArgumentParser()
     parser = argparse.ArgumentParser(description="This is a small tool for summarizing Videos. It can use any OpenAI compatible API supporting Image, Text, and Audio.")
     parser.add_argument("-e", "--endpoint", help="OpenAI compatible endpoint defaults to http://localhost:8080/v1", default="http://localhost:8080/v1")
-    parser.add_argument("-k", "--apikey", help="Api key if needed by endpoint", default="")
+    parser.add_argument("-k", "--apikey", help="Api key if needed by endpoint", default="placeholder")
     parser.add_argument("-v", "--vision_model", help="Vision model defaults to gemma4:e2b", default="gemma4:e2b")
     parser.add_argument("-a", "--stt_model", help="stt model defaults to whisper-base-en", default="whisper-base-en")
     parser.add_argument("-t", "--text_model", help="Text model defaults to gemma4:e4b", default="gemma4:e4b")
@@ -21,8 +22,8 @@ def main():
     parser.add_argument("-l", "--link", help="Video link, replaces file.(requieres yt-dlp)")
     args = parser.parse_args()
 
-
-    api_key = args.api_key
+    endpoint = args.endpoint
+    api_key = args.apikey
     vision_model = args.vision_model
     text_model = args.text_model
     stt_model = args.stt_model
