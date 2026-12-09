@@ -4,17 +4,42 @@ from openai import OpenAI
 import config as cfg
 import utils
 import json
+import argparse
+import yaml
 
-videoFile = "video.webm"
+parser = argparse.ArgumentParser()
+parser = argparse.ArgumentParser(description="This is a small tool for summarizing Videos. It can use any OpenAI compatible API supporting Image, Text, and Audio.")
+parser.add_argument("-e", "--endpoint", help="OpenAI compatible endpoint defaults to http://localhost:8080/v1", default="http://localhost:8080/v1")
+parser.add_argument("-k", "--apikey", help="Api key if needed by endpoint", default="")
+parser.add_argument("-v", "--vision_model", help="Vision model defaults to gemma4:e2b", default="gemma4:e2b")
+parser.add_argument("-a", "--stt_model", help="stt model defaults to whisper-base-en", default="whisper-base-en")
+parser.add_argument("-t", "--text_model", help="Text model defaults to gemma4:e4b", default="gemma4:e4b")
+parser.add_argument("-f", "--file", help="Input file defaults to video.mp4", default="video.mp4")
+parser.add_argument("-r", "--processing_framerate", help="Time between frames to process with AI.", default="video.mp4")   
+parser.add_argument("-o", "--output", help="output file defaults to output.md", default="output.md")
+parser.add_argument("-c", "--config", help="config file to read")
+parser.add_argument("-l", "--link", help="Video link, replaces file.(requieres yt-dlp)")
+args = parser.parse_args()
+
+if args.config:
+    config = yaml.safe_load(open(args.config))
+    args.endpoint = config["API_ENDPOINT"]
+    args.api_key = config["API_KEY"]
+    args.vision_model = config["VISION_MODEL"]
+    args.text_model = config["TEXT_MODEL"]
+    args.stt_model = config["AUDIO_MODEL"]
+    args.config = config
+
+videoFile = args.file
 audioFile = utils.extract_audio(videoFile)
 frameTime = 30 # read a frame every 20s
 
 # API setup
 client = OpenAI(
-    base_url=cfg.API_ENDPOINT,
-    api_key=cfg.API_KEY
+    base_url=args.endpoint,
+    api_key=args.api_key
 )
-transcription = utils.transcribe_audio(client, audioFile, cfg.AUDIO_MODEL)
+transcription = utils.transcribe_audio(client, audioFile, args.stt_model)
 # calculate length of the video 
 video = cv2.VideoCapture(videoFile)
 frameCount = video.get(cv2.CAP_PROP_FRAME_COUNT)
@@ -34,7 +59,7 @@ for i in range(AnalyzeFrameCount):
         print("ERROR: Could not read frame.\n skipping...")
         continue
     framex = utils.frame(i*frameTime, buffer)
-    framex.parse(client, cfg.VISION_MODEL)
+    framex.parse(client, args.vision_model)
     frames.append(framex)
     textframe={
         "timestamp" : framex.timestamp,
@@ -42,7 +67,7 @@ for i in range(AnalyzeFrameCount):
     }
     frame_texts.append(textframe)
 response = client.chat.completions.create(
-    model = cfg.TEXT_MODEL,
+    model = args.text_model,
     messages = [
         {
             "role": "user",
