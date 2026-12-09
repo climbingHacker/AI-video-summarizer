@@ -1,6 +1,7 @@
 import base64
 from pathlib import Path
 import subprocess
+from openai import OpenAI
 
 EXTENSIONS = {
     "aac": ".m4a",
@@ -51,6 +52,24 @@ def extract_audio(video_path: str):
 
     return output_path
 
+def transcribe_audio(client: OpenAI, audio_path: Path, model: str):
+    f = audio_path.read_bytes()
+    base64_audio = base64.b64encode(f).decode("utf-8")
+    transcript = []
+    response = client.audio.transcriptions.create(
+        model=model,
+        file=f,
+        response_format="verbose_json",
+        timestamp_granularities=["segment"]
+    )
+    for segment in response.segments:
+        skimmed_segment = {
+            "start": segment.start,
+            "end": segment.end,
+            "text": segment.text
+        }
+        transcript.append(skimmed_segment)
+    return transcript
 
 class frame:
     content = ""
@@ -62,7 +81,7 @@ class frame:
         self.image = imagedata
 
     def parse(self, client, model):
-        base64_image = base64.b64encode(buffer).decode("utf-8")
+        base64_image = base64.b64encode(self.image).decode("utf-8")
 
         response = client.chat.completions.create(
             model = model,
@@ -72,7 +91,7 @@ class frame:
                     "content": [
                         {
                             "type": "text",
-                            "text": "Extract and transcribe any code block or terminal commands visible in this screenshot. Format as markdown code blocks.",
+                            "text": "Extract and transcribe any code block or terminal commands visible in this screenshot. Format as markdown code blocks. Also create a short summary of the screenshot as markdown text.",
                         },
                         {
                             "type": "image_url",
