@@ -21,4 +21,4 @@ jobs:
     - uses: actions/upload-artifact@v7
       with:
         name: AI-video-summarizer-${{ runner.os }}
-        path: dist/__init__
+        path: dist/*

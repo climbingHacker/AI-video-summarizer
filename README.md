@@ -7,6 +7,9 @@ This is a small tool for summarizing Videos. It can use any OpenAI compatible AP
 - Then we get a frame every `processing_frametime` and generate a description of it using the `vision_model`.
 - Now we just pass our extracted texts to the `text_model` and get the summary.
 
+## dependencies
+ffmpeg(also for the binaries)
+
 
 ## Usage
 Use `-h` or `--help` for more information. You can find an example config file in `config.yaml.example`.
