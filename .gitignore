@@ -1,1 +1,11 @@
 config.py
+__pycache__
+test.py
+video*
+output.md
+flake.lock
+.venv
+dist
+build
+config.yaml
+uv.lock
