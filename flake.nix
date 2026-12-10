@@ -26,7 +26,7 @@
         runtimeInputs = pythonEnv;
         text = ''
           export PYTHONPATH="./''${PYTHONPATH:+:$PYTHONPATH}"
-          exec python3 ${./main.py} "$@"
+          exec python3 ${./src/ai_video_summarizer/__init__.py} "$@"
         '';
       };
 
